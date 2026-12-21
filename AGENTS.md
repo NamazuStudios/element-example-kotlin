@@ -1,6 +1,6 @@
 # AGENTS.md — element-example
 
-This is a reference/example project for **Namazu Elements 3.8**, demonstrating how to build a custom Element using the multi-module Maven structure, REST endpoints, Guice DI, and the `.elm` archive format.
+This is a reference/example project for **Namazu Elements 3.9**, demonstrating how to build a custom Element using the multi-module Maven structure, REST endpoints, Guice DI, and the `.elm` archive format.
 
 For anything not covered here, consult the [Namazu Elements Manual](https://github.com/NamazuStudios/elements-manual) — the raw Markdown source (under `site/`) mirrored from the published docs at [namazustudios.com/docs](https://namazustudios.com/docs/). This project has its own dedicated walkthrough there: [element-example-kotlin-complete-walkthrough.md](https://github.com/NamazuStudios/elements-manual/blob/main/site/element-example-kotlin-complete-walkthrough.md). See "Further Reading" at the bottom of this file for links to manual pages relevant to specific topics.
 
@@ -36,6 +36,15 @@ docker compose -f services-dev/docker-compose.yml up -d
 # and exec:java's default "runtime" classpath scope excludes "provided" deps.
 mvn -pl debug exec:java -Dexec.mainClass=Run -Dexec.classpathScope=compile
 ```
+
+## Maven Repository
+
+All Namazu Elements artifacts (the `dev.getelements.elements` group — `sdk-bom`, the `sdk-element-standard`/`sdk-element-standard-kt` archetypes, etc.) are served from **[maven.namazustudios.com](https://maven.namazustudios.com/)**, not Maven Central. The root `pom.xml` already declares it as the `namazu` repository (releases only; snapshots disabled), so `mvn install` resolves everything without extra configuration.
+
+Things worth knowing:
+
+- If Maven cannot resolve an `sdk-*` artifact, check the `<repositories>` block in the root `pom.xml` (or your `settings.xml`/mirror config) — it is almost always a repository-configuration problem, not a missing version.
+- The registry's `maven-metadata.xml` only lists the newest release (e.g. a release candidate), but pinned releases remain directly fetchable by exact path — e.g. `https://maven.namazustudios.com/dev/getelements/elements/sdk-bom/3.9.2/sdk-bom-3.9.2.pom`.
 
 ## Key Patterns
 
