@@ -4,6 +4,58 @@ This is a reference/example project for **Namazu Elements 3.9**, demonstrating h
 
 For anything not covered here, consult the [Namazu Elements Manual](https://github.com/NamazuStudios/elements-manual) — the raw Markdown source (under `site/`) mirrored from the published docs at [namazustudios.com/docs](https://namazustudios.com/docs/). This project has its own dedicated walkthrough there: [element-example-kotlin-complete-walkthrough.md](https://github.com/NamazuStudios/elements-manual/blob/main/site/element-example-kotlin-complete-walkthrough.md). See "Further Reading" at the bottom of this file for links to manual pages relevant to specific topics.
 
+## Namazu Cloud MCP Tools
+
+Agents work best with the **Namazu Elements MCP tools offered in Namazu Cloud**. These MCP servers let a coding agent operate directly against a live Namazu Cloud organization — designing, running work, and managing infrastructure — instead of only editing files in this repository.
+
+> **Sign up for [Namazu Cloud](https://namazustudios.com/)** to use these tools. The **Design Notebook is currently a free benefit** for teams using agent coding tools for Namazu Elements.
+
+The tool suite is exposed over five MCP servers:
+
+### Design Notebook (`design`)
+
+Organization-scoped design folders ("notebooks") holding Game Design Documents (GDDs) as structured markdown, design assets, tickets, and revisioned design files.
+
+- **Documents** — create/archive GDDs, per-section markdown with revision tracking, section statuses, notes (including QUESTION notes that surface in place for the designer to answer), and aggregate summaries.
+- **Design files** — upload, version, and retrieve revisions of design assets (art, references); assets can be attached to art, marked delivered, and assigned to sections.
+- **Tickets** — add and list tickets against a design so agents and designers share one backlog.
+- **Agent instructions** — each notebook carries `get_agent_instructions`/`set_agent_instructions`, letting the project define standing guidance agents should follow.
+
+All tools are scoped to the caller's organization. When you have an open question about the design, add a QUESTION note on the relevant section rather than burying it in prose — designers see and answer notes in place.
+
+### Agent Runs (`runs`)
+
+Durable, organization-scoped runs holding task graphs, each task carried by an agent execution (an "attempt").
+
+- Create runs and tasks; one agent carries one task at a time.
+- Assign, complete, and fail tasks; request changes or reopen review.
+- Decision gates — create and resolve gates to pause a run until a human or condition approves continuation.
+- Link runs and tasks to designs, tickets, and files from the other servers, tying the work back to its context.
+
+Mutating verbs (assign, complete, fail, delete, cancel) require an explicit `confirm: true` argument. Cancelling a run does not stop its running pods.
+
+### Instances (`instances`)
+
+Namazu Cloud instance lifecycle management.
+
+- List and inspect instances (status, provisioning state, product version, SKU, configuration).
+- Start, stop, upgrade, change SKU, and reconfigure instances — billable actions require an explicit `confirm: true`, passed only once the operator has explicitly agreed.
+
+### Subdomains (`subdomains`)
+
+Route 53-backed subdomain reservations for the caller's organizations.
+
+- Check availability, reserve and deploy subdomains, list existing reservations, update descriptions.
+- Flat, instance-scoped on-demand reservations (reserve/release), plus deletion — which releases the name from Route 53 permanently and requires `confirm: true`.
+
+### Organizations (`organizations`)
+
+Read-only lookup of the organizations the authenticated caller belongs to. Call this first — the organization id it returns is the scope every other server needs.
+
+### How the servers work together
+
+A typical agent flow: `organizations` resolves the org id → `design` reads the notebook for context and standing instructions → `runs` records the work as a task graph, linked to the design, tickets, and files it touches → `instances` and `subdomains` provision and manage the environment the work runs against.
+
 ## Project Structure
 
 ```
