@@ -14,7 +14,15 @@ If you have any questions, come say hi!
 
 ## Namazu Elements Version
 
-`main` targets **Namazu Elements 3.8.x** (see `<elements.version>` in the root `pom.xml`) and already reflects the multi-module (`api`/`ui`/`element`/`debug`), Maven-artifact-coordinate-based project layout and `.elm` archive format introduced in 3.7. Unlike the Java `element-example` repository, this repository does not currently maintain separate `example/<version>` branches — there is only `main`.
+This branch (`example/3.8`) targets **Namazu Elements 3.8.x** (see `<elements.version>` in the root `pom.xml`) and already reflects the multi-module (`api`/`ui`/`element`/`debug`), Maven-artifact-coordinate-based project layout and `.elm` archive format introduced in 3.7.
+
+Like the Java `element-example` repository, this repository maintains an `example/<version>` branch per minor release, so you can always check out the branch matching your deployed version of Elements and have a known-good reference project to build from:
+
+| Branch | Elements version |
+|---|---|
+| `main` | 3.9.x |
+| `example/3.9` | 3.9.x |
+| `example/3.8` | 3.8.x |
 
 If you are upgrading an existing pre-3.7 Element to this layout, the migration guides below are still a useful reference for the structural changes involved (single-module to multi-module restructuring, git-based to Maven-artifact-based deployment):
 
@@ -72,6 +80,8 @@ The generated project is a ready-to-build starting point. From there, refer to t
 Elements (as well as this Element) uses [Maven](https://maven.apache.org/) to manage its dependencies. Refer to the pom.xml in the root of the project to see how the dependencies are structured.
 
 ### Requirements
+
+Elements artifacts are served from [maven.namazustudios.com](https://maven.namazustudios.com/) (not Maven Central). The root `pom.xml` already declares it as the `namazu` repository, so `mvn install` resolves everything without extra configuration.
 
 This Element requires:
  * [Maven](https://maven.apache.org/) 3+

@@ -37,6 +37,15 @@ docker compose -f services-dev/docker-compose.yml up -d
 mvn -pl debug exec:java -Dexec.mainClass=Run -Dexec.classpathScope=compile
 ```
 
+## Maven Repository
+
+All Namazu Elements artifacts (the `dev.getelements.elements` group — `sdk-bom`, the `sdk-element-standard`/`sdk-element-standard-kt` archetypes, etc.) are served from **[maven.namazustudios.com](https://maven.namazustudios.com/)**, not Maven Central. The root `pom.xml` already declares it as the `namazu` repository (releases only; snapshots disabled), so `mvn install` resolves everything without extra configuration.
+
+Things worth knowing:
+
+- If Maven cannot resolve an `sdk-*` artifact, check the `<repositories>` block in the root `pom.xml` (or your `settings.xml`/mirror config) — it is almost always a repository-configuration problem, not a missing version.
+- The registry's `maven-metadata.xml` only lists the newest release (e.g. a release candidate), but pinned releases remain directly fetchable by exact path — e.g. `https://maven.namazustudios.com/dev/getelements/elements/sdk-bom/3.8.14/sdk-bom-3.8.14.pom`.
+
 ## Key Patterns
 
 ### Element Declaration (`package-info.java`)
